@@ -1,28 +1,85 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pengduo Li (Ethan) — μ² Studio | Solid in Science. Fluid in Design.</title>
+  <title>Pengduo Li (Ethan Lee) — μ² Studio | The Liquid State</title>
   <meta name="description" content="PhD Candidate in Optical Engineering & Integrated Circuits at HIT Shenzhen & Apple Developer — Optical Sensing, Two-Photon 3D Printing & Local-First Native Apps." />
   <style>
     :root {
+      /* Ice-White Liquid Glass Theme (Default — matches μ² Studio The Liquid State) */
+      --bg: #eef6ff;
+      --bg-card: rgba(255, 255, 255, 0.56);
+      --bg-card-hover: rgba(255, 255, 255, 0.78);
+      --nav-bg: rgba(255, 255, 255, 0.62);
+      --border: rgba(14, 165, 233, 0.24);
+      --border-strong: rgba(2, 132, 199, 0.48);
+      --text: #0f172a;
+      --text-soft: #334155;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-2: #2563eb;
+      --media-bg: #dbeafe;
+      --shadow: 0 18px 44px rgba(15, 23, 42, 0.08);
+      --shadow-hover: 0 24px 54px rgba(2, 132, 199, 0.16);
+      --title-grad: linear-gradient(95deg, #0f172a 0%, #1d4ed8 55%, #0284c7 100%);
+      --tag-bg: rgba(2, 132, 199, 0.10);
+      --tag-text: #0369a1;
+      --tag-border: rgba(2, 132, 199, 0.24);
+      --tag-green-bg: rgba(16, 185, 129, 0.12);
+      --tag-green-text: #047857;
+      --tag-green-border: rgba(16, 185, 129, 0.30);
+      --tag-purple-bg: rgba(99, 102, 241, 0.12);
+      --tag-purple-text: #4338ca;
+      --tag-purple-border: rgba(99, 102, 241, 0.28);
+      --tag-amber-bg: rgba(217, 119, 6, 0.12);
+      --tag-amber-text: #b45309;
+      --tag-amber-border: rgba(217, 119, 6, 0.28);
+      --honor-meta: #0369a1;
+      --studio-grad: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(224, 242, 254, 0.76));
+      --btn-sec-bg: rgba(255, 255, 255, 0.72);
+      --btn-sec-text: #0f172a;
+      --film-cap-bg: rgba(248, 251, 255, 0.86);
+      --film-cap-strong: #0f172a;
+    }
+
+    html[data-theme="dark"] {
       --bg: #050b16;
-      --bg-card: rgba(13, 23, 42, 0.72);
-      --bg-card-hover: rgba(18, 32, 58, 0.88);
+      --bg-card: rgba(11, 22, 42, 0.62);
+      --bg-card-hover: rgba(16, 31, 58, 0.82);
+      --nav-bg: rgba(9, 17, 32, 0.68);
       --border: rgba(56, 189, 248, 0.22);
-      --border-strong: rgba(56, 189, 248, 0.55);
+      --border-strong: rgba(56, 189, 248, 0.52);
       --text: #f1f5f9;
+      --text-soft: #cbd5e1;
       --muted: #94a3b8;
       --accent: #38bdf8;
       --accent-2: #06b6d4;
-      --emerald: #10b981;
-      --amber: #f59e0b;
-      --purple: #a855f7;
+      --media-bg: #070f1f;
+      --shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
+      --shadow-hover: 0 26px 60px rgba(0, 0, 0, 0.58);
+      --title-grad: linear-gradient(95deg, #ffffff 0%, #bae6fd 52%, #38bdf8 100%);
+      --tag-bg: rgba(56, 189, 248, 0.14);
+      --tag-text: #7dd3fc;
+      --tag-border: rgba(56, 189, 248, 0.28);
+      --tag-green-bg: rgba(16, 185, 129, 0.15);
+      --tag-green-text: #6ee7b7;
+      --tag-green-border: rgba(16, 185, 129, 0.32);
+      --tag-purple-bg: rgba(168, 85, 247, 0.15);
+      --tag-purple-text: #d8b4fe;
+      --tag-purple-border: rgba(168, 85, 247, 0.30);
+      --tag-amber-bg: rgba(245, 158, 11, 0.15);
+      --tag-amber-text: #fcd34d;
+      --tag-amber-border: rgba(245, 158, 11, 0.32);
+      --honor-meta: #fcd34d;
+      --studio-grad: linear-gradient(135deg, rgba(14, 165, 233, 0.15), rgba(99, 102, 241, 0.16));
+      --btn-sec-bg: rgba(15, 23, 42, 0.72);
+      --btn-sec-text: #e2e8f0;
+      --film-cap-bg: rgba(9, 17, 32, 0.90);
+      --film-cap-strong: #e0f2fe;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     html { scroll-behavior: smooth; }
 
     body {
@@ -32,14 +89,15 @@
       line-height: 1.65;
       overflow-x: hidden;
       min-height: 100vh;
+      transition: background 0.35s ease, color 0.35s ease;
     }
 
-    /* Interactive Liquid Ripple Canvas Background */
-    #ripple-canvas {
+    /* Real-Time WebGL GLSL Water Ripple Refraction & Caustics Surface */
+    #water-canvas {
       position: fixed;
       inset: 0;
-      width: 100%;
-      height: 100%;
+      width: 100vw;
+      height: 100vh;
       z-index: 0;
       pointer-events: none;
     }
@@ -52,7 +110,7 @@
       padding: 0 24px 80px;
     }
 
-    /* Glass Nav Bar */
+    /* Liquid Glass Nav Bar */
     nav {
       position: sticky;
       top: 14px;
@@ -62,11 +120,12 @@
       justify-content: space-between;
       padding: 12px 22px;
       margin: 14px 0 42px;
-      background: rgba(9, 17, 32, 0.72);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      background: var(--nav-bg);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
     }
 
     .brand {
@@ -74,9 +133,9 @@
       align-items: center;
       gap: 10px;
       font-weight: 800;
-      letter-spacing: 0.4px;
-      font-size: 1.05rem;
-      color: #fff;
+      letter-spacing: 0.3px;
+      font-size: 1.04rem;
+      color: var(--text);
       text-decoration: none;
     }
 
@@ -87,49 +146,49 @@
       width: 34px;
       height: 34px;
       border-radius: 10px;
-      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
       color: #fff;
       font-weight: 800;
       font-size: 0.95rem;
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.4);
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.35);
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 16px;
     }
 
     .nav-links a {
       color: var(--muted);
       text-decoration: none;
       font-size: 0.9rem;
-      font-weight: 500;
+      font-weight: 600;
       transition: color 0.2s;
     }
 
     .nav-links a:hover { color: var(--accent); }
 
-    .lang-btn {
-      background: rgba(56, 189, 248, 0.14);
+    .ctrl-btn {
+      background: var(--tag-bg);
       border: 1px solid var(--border-strong);
       color: var(--accent);
-      padding: 6px 13px;
+      padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.2s;
     }
-    .lang-btn:hover { background: rgba(56, 189, 248, 0.28); transform: translateY(-1px); }
+    .ctrl-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
 
     /* Hero Section */
     .hero {
       display: grid;
-      grid-template-columns: 1.25fr 0.85fr;
+      grid-template-columns: 1.2fr 0.9fr;
       gap: 36px;
       align-items: center;
-      padding: 28px 0 56px;
+      padding: 24px 0 54px;
     }
 
     .eyebrow {
@@ -138,40 +197,41 @@
       gap: 8px;
       padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: #7dd3fc;
-      font-size: 0.82rem;
+      background: var(--tag-bg);
+      border: 1px solid var(--tag-border);
+      color: var(--accent);
+      font-size: 0.8rem;
       font-weight: 700;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.45px;
       margin-bottom: 18px;
+      backdrop-filter: blur(12px);
     }
 
     .hero h1 {
       font-size: clamp(2.4rem, 5vw, 3.6rem);
       line-height: 1.12;
       font-weight: 850;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
       margin-bottom: 14px;
     }
 
     .gradient-text {
-      background: linear-gradient(90deg, #ffffff 0%, #7dd3fc 52%, #38bdf8 100%);
+      background: var(--title-grad);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .hero-tagline {
-      font-size: 1.15rem;
-      color: #cbd5e1;
-      margin-bottom: 18px;
+      font-size: 1.12rem;
+      color: var(--text-soft);
+      margin-bottom: 16px;
       max-width: 580px;
     }
 
     .hero-sub {
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       color: var(--muted);
-      margin-bottom: 26px;
+      margin-bottom: 24px;
       max-width: 580px;
     }
 
@@ -179,7 +239,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
 
     .btn-primary, .btn-secondary {
@@ -187,7 +247,7 @@
       align-items: center;
       gap: 8px;
       padding: 11px 22px;
-      border-radius: 12px;
+      border-radius: 13px;
       font-weight: 700;
       font-size: 0.92rem;
       text-decoration: none;
@@ -195,39 +255,40 @@
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #0284c7, #06b6d4);
+      background: linear-gradient(135deg, #0284c7, #2563eb);
       color: #fff;
-      box-shadow: 0 8px 24px rgba(6, 182, 212, 0.35);
+      box-shadow: 0 10px 24px rgba(2, 132, 199, 0.32);
     }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(6, 182, 212, 0.5); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(2, 132, 199, 0.44); }
 
     .btn-secondary {
-      background: rgba(15, 23, 42, 0.78);
+      background: var(--btn-sec-bg);
       border: 1px solid var(--border);
-      color: #e2e8f0;
+      color: var(--btn-sec-text);
+      backdrop-filter: blur(12px);
     }
-    .btn-secondary:hover { border-color: var(--accent); color: #fff; transform: translateY(-2px); }
+    .btn-secondary:hover { border-color: var(--accent); transform: translateY(-2px); }
 
     .ripple-hint {
-      font-size: 0.8rem;
-      color: #64748b;
+      font-size: 0.82rem;
+      color: var(--muted);
     }
 
-    /* Hero Right Card */
+    /* Hero Right Liquid Glass Showcase Card */
     .hero-visual {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 20px;
-      backdrop-filter: blur(16px);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      border-radius: 24px;
+      padding: 16px;
+      backdrop-filter: blur(20px) saturate(150%);
+      -webkit-backdrop-filter: blur(20px) saturate(150%);
+      box-shadow: var(--shadow);
       text-align: center;
     }
 
     .hero-visual img {
       width: 100%;
-      max-width: 340px;
-      border-radius: 14px;
+      border-radius: 16px;
       display: block;
       margin: 0 auto 12px;
     }
@@ -246,14 +307,14 @@
       align-items: baseline;
       justify-content: space-between;
       margin-bottom: 24px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      border-bottom: 1px solid var(--border);
       padding-bottom: 12px;
     }
 
     .section-head h2 {
       font-size: 1.55rem;
       font-weight: 800;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
     }
 
     .section-head span {
@@ -269,31 +330,24 @@
       gap: 18px;
     }
 
-    .pillar-card {
+    .pillar-card, .honor-card, .project-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      box-shadow: var(--shadow);
+      transition: all 0.25s ease;
+    }
+
+    .pillar-card {
+      border-radius: 20px;
       padding: 22px;
-      backdrop-filter: blur(14px);
-      transition: all 0.25s;
     }
-    .pillar-card:hover { border-color: var(--border-strong); transform: translateY(-4px); background: var(--bg-card-hover); }
+    .pillar-card:hover { border-color: var(--border-strong); transform: translateY(-4px); background: var(--bg-card-hover); box-shadow: var(--shadow-hover); }
 
-    .pillar-icon {
-      font-size: 1.65rem;
-      margin-bottom: 10px;
-    }
-
-    .pillar-card h3 {
-      font-size: 1.08rem;
-      margin-bottom: 8px;
-      color: #fff;
-    }
-
-    .pillar-card p {
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
+    .pillar-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .pillar-card h3 { font-size: 1.06rem; margin-bottom: 8px; color: var(--text); }
+    .pillar-card p { font-size: 0.88rem; color: var(--muted); }
 
     /* Projects Grid */
     .projects-grid {
@@ -308,42 +362,27 @@
     }
 
     .project-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 22px;
       overflow: hidden;
-      backdrop-filter: blur(14px);
       display: flex;
       flex-direction: column;
-      transition: all 0.25s;
-    }
-
-    .project-card.featured {
-      grid-column: span 2;
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
     }
 
     .project-card:hover {
       border-color: var(--border-strong);
       transform: translateY(-4px);
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+      background: var(--bg-card-hover);
+      box-shadow: var(--shadow-hover);
     }
 
     .project-media {
-      background: #070f1f;
+      background: var(--media-bg);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       min-height: 220px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
-    }
-
-    .project-card.featured .project-media {
-      border-bottom: none;
-      border-right: 1px solid rgba(148, 163, 184, 0.12);
-      min-height: 280px;
+      border-bottom: 1px solid var(--border);
     }
 
     .project-media img {
@@ -355,42 +394,36 @@
     .project-card:hover .project-media img { transform: scale(1.03); }
 
     .project-body {
-      padding: 22px 24px;
+      padding: 20px 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 12px;
+      flex: 1;
     }
 
     .tag-row {
       display: flex;
       flex-wrap: wrap;
       gap: 7px;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .tag {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 700;
       padding: 3px 10px;
       border-radius: 999px;
-      background: rgba(56, 189, 248, 0.13);
-      color: #7dd3fc;
-      border: 1px solid rgba(56, 189, 248, 0.25);
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      border: 1px solid var(--tag-border);
     }
-    .tag.green { background: rgba(16, 185, 129, 0.14); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.3); }
-    .tag.amber { background: rgba(245, 158, 11, 0.14); color: #fcd34d; border-color: rgba(245, 158, 11, 0.3); }
-    .tag.purple { background: rgba(168, 85, 247, 0.14); color: #d8b4fe; border-color: rgba(168, 85, 247, 0.3); }
+    .tag.green { background: var(--tag-green-bg); color: var(--tag-green-text); border-color: var(--tag-green-border); }
+    .tag.amber { background: var(--tag-amber-bg); color: var(--tag-amber-text); border-color: var(--tag-amber-border); }
+    .tag.purple { background: var(--tag-purple-bg); color: var(--tag-purple-text); border-color: var(--tag-purple-border); }
 
-    .project-body h3 {
-      font-size: 1.22rem;
-      color: #fff;
-    }
-
-    .project-body p {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
+    .project-body h3 { font-size: 1.18rem; color: var(--text); margin-bottom: 6px; }
+    .project-body p { font-size: 0.89rem; color: var(--muted); }
 
     .project-link {
       display: inline-flex;
@@ -404,7 +437,7 @@
     }
     .project-link:hover { text-decoration: underline; }
 
-    /* Awards & Studio Footer */
+    /* Awards & Studio Film */
     .honors-list {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -413,46 +446,36 @@
     }
 
     .honor-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 18px 20px;
-      backdrop-filter: blur(14px);
     }
 
     .honor-meta {
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 700;
-      color: #fcd34d;
-      letter-spacing: 0.4px;
+      color: var(--honor-meta);
+      letter-spacing: 0.35px;
       margin-bottom: 6px;
     }
 
-    .honor-card h3 {
-      font-size: 1.02rem;
-      color: #fff;
-      margin-bottom: 6px;
-    }
-
-    .honor-card p {
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
+    .honor-card h3 { font-size: 1.02rem; color: var(--text); margin-bottom: 6px; }
+    .honor-card p { font-size: 0.86rem; color: var(--muted); }
 
     .studio-film {
       margin-bottom: 22px;
       background: #040914;
       border: 1px solid var(--border-strong);
-      border-radius: 20px;
+      border-radius: 22px;
       overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      box-shadow: var(--shadow);
     }
 
     .studio-film video {
       width: 100%;
       display: block;
       aspect-ratio: 16 / 9;
-      object-fit: cover;
+      object-fit: contain;
+      background: #040914;
     }
 
     .studio-film-caption {
@@ -462,49 +485,50 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: rgba(9, 17, 32, 0.9);
-      border-top: 1px solid rgba(56, 189, 248, 0.16);
+      background: var(--film-cap-bg);
+      border-top: 1px solid var(--border);
       font-size: 0.84rem;
       color: var(--muted);
     }
 
-    .studio-film-caption strong { color: #e0f2fe; }
+    .studio-film-caption strong { color: var(--film-cap-strong); }
 
     .studio-banner {
-      background: linear-gradient(135deg, rgba(14, 165, 233, 0.14), rgba(99, 102, 241, 0.14));
+      background: var(--studio-grad);
       border: 1px solid var(--border-strong);
-      border-radius: 20px;
-      padding: 28px 30px;
+      border-radius: 22px;
+      padding: 26px 28px;
+      backdrop-filter: blur(18px);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
+      box-shadow: var(--shadow);
     }
 
     footer {
       margin-top: 56px;
       text-align: center;
-      color: #64748b;
+      color: var(--muted);
       font-size: 0.84rem;
     }
 
     @media (max-width: 860px) {
-      .hero, .project-card.featured { grid-template-columns: 1fr; }
-      .project-card.featured { grid-column: span 1; }
+      .hero { grid-template-columns: 1fr; }
       .pillars-grid, .projects-grid, .projects-grid.three-col, .honors-list { grid-template-columns: 1fr; }
       .nav-links a { display: none; }
     }
   </style>
 </head>
 <body>
-  <canvas id="ripple-canvas"></canvas>
+  <canvas id="water-canvas"></canvas>
 
   <div class="container">
     <nav>
       <a class="brand" href="#">
         <span class="brand-mark">μ²</span>
-        <span>Pengduo Li <span style="color:#64748b;font-weight:500;">· Ethan</span></span>
+        <span>Pengduo Li <span style="color:var(--muted);font-weight:500;">· Ethan Lee</span></span>
       </a>
       <div class="nav-links">
         <a href="#research" data-en="Research" data-zh="科研方向">Research</a>
@@ -512,7 +536,8 @@
         <a href="#studio" data-en="μ² Studio" data-zh="团队与荣誉">μ² Studio</a>
         <a href="https://github.com/lrz199911-coder" target="_blank">GitHub ↗</a>
         <a href="https://www.linkedin.com/in/pengduo-li-22402a459" target="_blank">LinkedIn ↗</a>
-        <button class="lang-btn" id="langToggle">中文 / EN</button>
+        <button class="ctrl-btn" id="themeToggle" title="Toggle Light / Dark Liquid Glass">🌙 深海</button>
+        <button class="ctrl-btn" id="langToggle">切换中文</button>
       </div>
     </nav>
 
@@ -538,15 +563,15 @@
           <a class="btn-secondary" href="https://github.com/lrz199911-coder" target="_blank">GitHub ↗</a>
           <a class="btn-secondary" href="https://www.linkedin.com/in/pengduo-li-22402a459" target="_blank">LinkedIn ↗</a>
         </div>
-        <div class="ripple-hint" data-en="💧 Tip: Move or click anywhere on the canvas to stir liquid ripples." data-zh="💧 小彩蛋：在页面任意位置移动或点击鼠标，即可荡开液态水波纹。">
-          💧 Tip: Move or click anywhere on the canvas to stir liquid ripples.
+        <div class="ripple-hint" data-en="💧 Live GLSL Water Physics: Move or click anywhere to stir real refractive ripples & caustics (same engine philosophy as LiquidEcho)." data-zh="💧 水境音乐同款 GLSL 实时物理水波：在页面任意位置移动或点击鼠标，即可荡开真实物理折射涟漪与焦散高光。">
+          💧 Live GLSL Water Physics: Move or click anywhere to stir real refractive ripples &amp; caustics.
         </div>
       </div>
 
       <div class="hero-visual">
-        <img src="./assets/liquidecho_hero.jpg" alt="LiquidEcho — Liquid Glass Water Ripple iOS App" style="max-width:100%;" />
+        <img id="heroSculpture" src="./assets/mu2_3d_light.jpg" alt="μ² Studio — 3D Liquid Glass Water Sculpture" />
         <div class="hero-visual-caption">
-          <strong>水境音乐 · LiquidEcho</strong> — <span data-en="WebGL2 Real-Time Water Ripples × Native iOS AVAudioEngine DSP (App Store Filing in Progress)" data-zh="WebGL2 实时水波纹折射 × 原生 AVAudioEngine 音效（Apple App 备案中 · 即将上架）">WebGL2 Real-Time Water Ripples × Native iOS AVAudioEngine DSP (App Store Filing in Progress)</span>
+          <strong>μ² Studio · The Liquid State</strong> — <span data-en="Optical Engineering & Integrated Circuits × Liquid Glass Software Craft" data-zh="光学工程与集成电路 × 液态玻璃原生软件美学">Optical Engineering &amp; Integrated Circuits × Liquid Glass Software Craft</span>
         </div>
       </div>
     </header>
@@ -584,10 +609,10 @@
       </div>
 
       <div class="projects-grid">
-        <!-- HeartMirror INR (Closed-Source iOS App) -->
+        <!-- HeartMirror INR -->
         <article class="project-card">
           <div class="project-media">
-            <img src="./assets/heartmirror_dark.jpg" alt="HeartMirror INR Showcase" />
+            <img id="heartMirrorImg" src="./assets/heartmirror_light.jpg" alt="HeartMirror INR Showcase" />
           </div>
           <div class="project-body">
             <div>
@@ -597,13 +622,13 @@
                 <span class="tag amber">Closed-Source · iOS</span>
               </div>
               <h3 data-en="HeartMirror INR (Warfarin Tracker)" data-zh="心镜 INR（HeartMirror · 华法林 Tracker）">HeartMirror INR (Warfarin Tracker)</h3>
-              <p data-en="100% offline native iOS anticoagulation companion for Warfarin users — 1/4-tablet precision scheduling, frozen dose history, strict linear INR trend charts, on-device Vision OCR import, and 30-second doctor summaries. Tested across China, Europe & North America; Apple App filing in progress and launching soon on the App Store." data-zh="专为人工心脏瓣膜术后及长期华法林人群打造的零依赖原生 iOS 工具：1/4 片精准排药、历史剂量冻结、严格直线 INR 趋势图、离线 OCR 导入与医生 30 秒复诊速览。已在中欧美三洲内测，目前 Apple App 备案中，即将正式上架 App Store。"></p>
+              <p data-en="100% offline native iOS anticoagulation companion for Warfarin users — 1/4-tablet precision scheduling, frozen dose history, strict linear INR trend charts, on-device Vision OCR import, and 30-second doctor summaries. Tested across China, Europe & North America; Apple App filing in progress and launching soon." data-zh="专为人工心脏瓣膜术后及长期华法林人群打造的零依赖原生 iOS 工具：1/4 片精准排药、历史剂量冻结、严格直线 INR 趋势图、离线 OCR 导入与医生 30 秒复诊速览。已在中欧美三洲内测，目前 Apple App 备案中，即将正式上架 App Store。"></p>
             </div>
-            <a class="project-link" href="https://github.com/lrz199911-coder/HeartMirror-INR" target="_blank" style="color:#6ee7b7;" data-en="📱 Apple App Filing in Progress · View Showcase →" data-zh="📱 Apple App 备案中 · 即将上架 App Store（查看展示页）→">📱 Apple App Filing in Progress · View Showcase →</a>
+            <a class="project-link" href="https://github.com/lrz199911-coder/HeartMirror-INR" target="_blank" data-en="📱 Apple App Filing in Progress · View Showcase →" data-zh="📱 Apple App 备案中 · 即将上架 App Store（查看展示页）→">📱 Apple App Filing in Progress · View Showcase →</a>
           </div>
         </article>
 
-        <!-- LiquidEcho (Closed-Source iOS App) -->
+        <!-- LiquidEcho -->
         <article class="project-card">
           <div class="project-media">
             <img src="./assets/liquidecho_hero.jpg" alt="LiquidEcho — Liquid Glass Music Player Showcase" />
@@ -618,14 +643,13 @@
               <h3 data-en="LiquidEcho (水境音乐)" data-zh="水境音乐 · LiquidEcho">LiquidEcho (水境音乐)</h3>
               <p data-en="Liquid Glass iOS 17+ music player fusing custom WebGL2 / GLSL real-time water-ripple refraction shaders with native AVAudioEngine DSP (Studio / Concert / 3D Surround), Apple Music & lossless local import, batch .lrc lyrics, and WidgetKit. Apple App filing in progress and launching soon." data-zh="融合 Apple 液态玻璃美学与 WebGL2 / GLSL 实时水波纹折射着色器的原生 iOS 音乐播放器：指尖触控与鼓点皆可激起光影涟漪，搭载原生 AVAudioEngine 实时 DSP（录音棚/演唱会/三维环绕）与桌面小组件，目前 Apple App 备案中，即将上架 App Store。"></p>
             </div>
-            <a class="project-link" href="https://github.com/lrz199911-coder/LiquidEcho" target="_blank" style="color:#6ee7b7;" data-en="📱 Apple App Filing in Progress · View Showcase →" data-zh="📱 Apple App 备案中 · 即将上架 App Store（查看展示页）→">📱 Apple App Filing in Progress · View Showcase →</a>
+            <a class="project-link" href="https://github.com/lrz199911-coder/LiquidEcho" target="_blank" data-en="📱 Apple App Filing in Progress · View Showcase →" data-zh="📱 Apple App 备案中 · 即将上架 App Store（查看展示页）→">📱 Apple App Filing in Progress · View Showcase →</a>
           </div>
         </article>
       </div>
 
       <!-- 3-Column Open-Source MIT Desktop Suite -->
       <div class="projects-grid three-col">
-        <!-- AI-Usage -->
         <article class="project-card">
           <div class="project-media">
             <img src="./assets/ai_usage_dark.png" alt="AI-Usage Pure Go Win32" />
@@ -637,14 +661,13 @@
                 <span class="tag">108 Pure Go Files</span>
                 <span class="tag amber">40+ Unit Tests</span>
               </div>
-              <h3 data-en="AI-Usage — Native Frosted & Liquid Glass Overlay" data-zh="AI-Usage｜纯 Go 原生磨砂/液态玻璃用量浮窗">AI-Usage — Native Frosted &amp; Liquid Glass Overlay</h3>
-              <p data-en="Zero-cgo, zero-WebView native Windows Win32 desktop overlay tracking multi-model AI quotas. Hand-crafted Frosted & Liquid Glass renderer with native DWM Acrylic blur, 5 themes, live font-reflow resizing, and 40+ automated Go tests." data-zh="零 cgo、零 WebView 的纯 Go 原生 Win32 桌面 AI 用量悬浮工具，自绘磨砂与液态双玻璃质感并结合系统 DWM Acrylic 模糊，内置 5 套主题、高分屏实时重排与 40+ 项 Go 自动化测试。"></p>
+              <h3 data-en="AI-Usage — Native Glass Overlay" data-zh="AI-Usage｜纯 Go 磨砂/液态玻璃浮窗">AI-Usage — Native Glass Overlay</h3>
+              <p data-en="Zero-cgo, zero-WebView native Windows Win32 desktop overlay tracking multi-model AI quotas. Hand-crafted Frosted & Liquid Glass renderer with native DWM Acrylic blur, 5 themes & 40+ Go tests." data-zh="零 cgo、零 WebView 的纯 Go 原生 Win32 桌面 AI 用量悬浮工具，自绘磨砂与液态双玻璃质感并结合 DWM Acrylic 模糊，内置 5 套主题与 40+ 项 Go 自动化测试。"></p>
             </div>
             <a class="project-link" href="https://github.com/lrz199911-coder/AI-Usage" target="_blank" data-en="View Pure Go Source →" data-zh="查看纯 Go 源码 →">View Pure Go Source →</a>
           </div>
         </article>
 
-        <!-- Subspace -->
         <article class="project-card">
           <div class="project-media">
             <img src="./assets/subspace_dark.png" alt="Subspace Subscription Manager" />
@@ -656,14 +679,13 @@
                 <span class="tag">Go + WebView2</span>
                 <span class="tag">Vanilla JS/CSS</span>
               </div>
-              <h3 data-en="Subspace — Local-First Subscription Visualizer" data-zh="Subspace｜本地优先订阅可视化管理">Subspace — Local-First Subscription Visualizer</h3>
-              <p data-en="Clean Windows desktop app for managing international & domestic subscriptions. Features real-time font-measured uniform cards, multi-currency conversion, always-on-top compact dock, system tray, and offline vendored builds." data-zh="基于纯 Go + 原生 WebView2 的本地订阅可视化管理工具，支持智能等宽卡片测量、多币种汇率汇总、靠边简洁竖栏与系统托盘常驻，全量数据仅存本机。"></p>
+              <h3 data-en="Subspace — Subscription Visualizer" data-zh="Subspace｜本地订阅可视化管理">Subspace — Subscription Visualizer</h3>
+              <p data-en="Clean Windows desktop app for managing subscriptions with real-time font-measured uniform cards, multi-currency rollup, always-on-top compact dock, system tray & offline vendored builds." data-zh="基于纯 Go + 原生 WebView2 的本地订阅可视化管理工具，支持等宽卡片测量、多币种汇率汇总、靠边简洁竖栏与系统托盘常驻，全量数据仅存本机。"></p>
             </div>
             <a class="project-link" href="https://github.com/lrz199911-coder/Subspace" target="_blank" data-en="View Go + WebView2 Source →" data-zh="查看完整源码 →">View Go + WebView2 Source →</a>
           </div>
         </article>
 
-        <!-- NodePad Studio -->
         <article class="project-card">
           <div class="project-media">
             <img src="./assets/nodepad_canvas.png" alt="NodePad Studio Visual Workflow Canvas" />
@@ -675,8 +697,8 @@
                 <span class="tag">Go //go:embed</span>
                 <span class="tag">HTML5/SVG + Python</span>
               </div>
-              <h3 data-en="NodePad Studio — Visual Workflow Canvas" data-zh="NodePad Studio｜可视化节点工作流画板">NodePad Studio — Visual Workflow Canvas</h3>
-              <p data-en="Zero-dependency Go + embedded HTML5/SVG desktop canvas studio (~7.5 MB binary). Includes expandable lockable board clamps, ambient visual themes, exact-pixel JSON/SVG/PNG export, atomic persistence, and a pure-Python PE32+ icon injector." data-zh="纯 Go 零外部依赖内嵌单文件节点画板，支持画板三侧扩展固定夹、月夜/落樱等氛围主题、精确像素 JSON/SVG/PNG 导出、原子写入备份及纯 Python PE 图标注入器。"></p>
+              <h3 data-en="NodePad Studio — Workflow Canvas" data-zh="NodePad Studio｜节点工作流画板">NodePad Studio — Workflow Canvas</h3>
+              <p data-en="Zero-dependency Go + embedded HTML5/SVG desktop canvas studio (~7.5 MB binary) with expandable lockable board clamps, ambient themes, exact-pixel export & pure-Python PE32+ icon injector." data-zh="纯 Go 零外部依赖内嵌单文件节点画板，支持三侧扩展固定夹、月夜/落樱氛围主题、精确像素 JSON/SVG/PNG 导出及纯 Python PE 图标注入器。"></p>
             </div>
             <a class="project-link" href="https://github.com/lrz199911-coder/NodePad-Studio" target="_blank" data-en="View Source & Tests →" data-zh="查看源码与测试 →">View Source &amp; Tests →</a>
           </div>
@@ -717,7 +739,7 @@
       <div class="studio-banner">
         <div>
           <h2 style="font-size:1.35rem;margin-bottom:6px;">μ² Studio — Two States. One Vision.</h2>
-          <p style="color:#cbd5e1;font-size:0.92rem;max-width:680px;" data-en="Co-built with Shanshan Li (The Solid State — Magnetic Micro-Robots & Two-Photon Fabrication). Together we combine micron-scale physical hardware with fluid interactive software." data-zh="与李姗姗（The Solid State — 磁控微纳采样机器人与双光子极端制造）共同创立。将微纳精密硬件与灵动软件交互融为一体。">
+          <p style="color:var(--text-soft);font-size:0.92rem;max-width:680px;" data-en="Co-built with Shanshan Li (The Solid State — Magnetic Micro-Robots & Two-Photon Fabrication). Together we combine micron-scale physical hardware with fluid interactive software." data-zh="与李姗姗（The Solid State — 磁控微纳采样机器人与双光子极端制造）共同创立。将微纳精密硬件与灵动软件交互融为一体。">
             Co-built with Shanshan Li (The Solid State — Magnetic Micro-Robots &amp; Two-Photon Fabrication). Together we combine micron-scale physical hardware with fluid interactive software.
           </p>
         </div>
@@ -729,92 +751,311 @@
     </section>
 
     <footer>
-      © 2026 Pengduo Li (Ethan) · HIT Shenzhen · μ² Studio · Hosted on GitHub Pages
+      © 2026 Pengduo Li (Ethan Lee) · HIT Shenzhen · μ² Studio · Powered by Real-Time GLSL Water Physics
     </footer>
   </div>
 
   <script>
-    // Bilingual EN / ZH instant toggle
+    // 1. Bilingual EN / ZH toggle
     let lang = "en";
-    const toggleBtn = document.getElementById("langToggle");
+    const langBtn = document.getElementById("langToggle");
     function applyLang() {
       document.querySelectorAll("[data-en]").forEach(el => {
         el.textContent = el.getAttribute(lang === "en" ? "data-en" : "data-zh");
       });
-      toggleBtn.textContent = lang === "en" ? "切换中文" : "English";
+      langBtn.textContent = lang === "en" ? "切换中文" : "English";
     }
-    toggleBtn.addEventListener("click", () => {
+    langBtn.addEventListener("click", () => {
       lang = lang === "en" ? "zh" : "en";
       applyLang();
     });
     applyLang();
 
-    // Liquid State Interactive Water Ripple Canvas
-    const canvas = document.getElementById("ripple-canvas");
-    const ctx = canvas.getContext("2d");
-    let W = 0, H = 0;
-    const ripples = [];
+    // 2. Light (Ice-White Liquid Glass) / Dark (Deep-Ocean Liquid Glass) Theme Toggle
+    let theme = "light";
+    const themeBtn = document.getElementById("themeToggle");
+    const heroImg = document.getElementById("heroSculpture");
+    const hmImg = document.getElementById("heartMirrorImg");
 
-    function resize() {
-      W = canvas.width = window.innerWidth;
-      H = canvas.height = window.innerHeight;
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", theme);
+      themeBtn.textContent = theme === "light" ? "🌙 深海" : "☀️ 冰白";
+      heroImg.src = theme === "light" ? "./assets/mu2_3d_light.jpg" : "./assets/mu2_3d_dark.jpg";
+      hmImg.src = theme === "light" ? "./assets/heartmirror_light.jpg" : "./assets/heartmirror_dark.jpg";
     }
-    window.addEventListener("resize", resize);
-    resize();
-
-    function spawnRipple(x, y, maxR = 190, alpha = 0.36) {
-      ripples.push({ x, y, r: 4, maxR, alpha, speed: 1.8 + Math.random() * 1.1 });
-      if (ripples.length > 28) ripples.shift();
-    }
-
-    let lastMove = 0;
-    window.addEventListener("mousemove", e => {
-      const now = performance.now();
-      if (now - lastMove > 110) {
-        lastMove = now;
-        spawnRipple(e.clientX, e.clientY, 130 + Math.random() * 60, 0.22);
-      }
+    themeBtn.addEventListener("click", () => {
+      theme = theme === "light" ? "dark" : "light";
+      applyTheme();
     });
-    window.addEventListener("click", e => {
-      spawnRipple(e.clientX, e.clientY, 260, 0.45);
-      setTimeout(() => spawnRipple(e.clientX, e.clientY, 200, 0.30), 120);
-    });
+    applyTheme();
 
-    // Gentle ambient raindrops
-    setInterval(() => {
-      if (document.visibilityState === "visible") {
-        spawnRipple(Math.random() * W, Math.random() * H, 160 + Math.random() * 110, 0.16);
-      }
-    }, 1800);
+    // 3. LiquidEcho-Style Real-Time 2D Wave-Equation PDE + WebGL GLSL Optical Refraction & Caustics Engine
+    (function initLiquidWaterEngine() {
+      const canvas = document.getElementById("water-canvas");
+      const gl = canvas.getContext("webgl2", { antialias: false, alpha: false })
+              || canvas.getContext("webgl", { antialias: false, alpha: false });
 
-    function loop() {
-      ctx.clearRect(0, 0, W, H);
-      for (let i = ripples.length - 1; i >= 0; i--) {
-        const rp = ripples[i];
-        rp.r += rp.speed;
-        const progress = rp.r / rp.maxR;
-        const curAlpha = rp.alpha * (1 - progress) * (1 - progress);
-        if (progress >= 1 || curAlpha <= 0.004) {
-          ripples.splice(i, 1);
-          continue;
-        }
-        ctx.beginPath();
-        ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(56, 189, 248, ${curAlpha.toFixed(3)})`;
-        ctx.lineWidth = 1.6 * (1 - progress) + 0.4;
-        ctx.stroke();
+      if (!gl) return; // Graceful no-op fallback if WebGL disabled
 
-        if (rp.r > 18) {
-          ctx.beginPath();
-          ctx.arc(rp.x, rp.y, rp.r * 0.72, 0, Math.PI * 2);
-          ctx.strokeStyle = `rgba(125, 211, 252, ${(curAlpha * 0.55).toFixed(3)})`;
-          ctx.lineWidth = 0.8;
-          ctx.stroke();
+      const SIM_W = 192;
+      const SIM_H = 108;
+      const N = SIM_W * SIM_H;
+      let hCurr = new Float32Array(N);
+      let hPrev = new Float32Array(N);
+      let hNext = new Float32Array(N);
+      const texBytes = new Uint8Array(N * 4);
+
+      function dropRipple(nx, ny, radius, strength) {
+        const cx = Math.floor(nx * (SIM_W - 1));
+        const cy = Math.floor(ny * (SIM_H - 1));
+        const r = Math.max(2, Math.round(radius));
+        const r2 = r * r;
+        for (let dy = -r; dy <= r; dy++) {
+          const y = cy + dy;
+          if (y <= 1 || y >= SIM_H - 2) continue;
+          for (let dx = -r; dx <= r; dx++) {
+            const x = cx + dx;
+            if (x <= 1 || x >= SIM_W - 2) continue;
+            const d2 = dx * dx + dy * dy;
+            if (d2 < r2) {
+              const falloff = Math.cos((Math.sqrt(d2) / r) * Math.PI * 0.5);
+              hCurr[y * SIM_W + x] += strength * falloff * falloff;
+            }
+          }
         }
       }
-      requestAnimationFrame(loop);
-    }
-    loop();
+
+      // Mouse wake + click splash + touch support
+      let lastX = -1, lastY = -1;
+      function handlePointer(clientX, clientY, isClick) {
+        const nx = clientX / window.innerWidth;
+        const ny = 1.0 - clientY / window.innerHeight;
+        if (isClick) {
+          dropRipple(nx, ny, 7, 1.35);
+          setTimeout(() => dropRipple(nx, ny, 5, -0.65), 95);
+          return;
+        }
+        if (lastX >= 0) {
+          const dist = Math.hypot(clientX - lastX, clientY - lastY);
+          if (dist < 4) return;
+          const steps = Math.min(6, Math.max(1, Math.floor(dist / 14)));
+          for (let s = 1; s <= steps; s++) {
+            const t = s / steps;
+            const ix = (lastX + (clientX - lastX) * t) / window.innerWidth;
+            const iy = 1.0 - (lastY + (clientY - lastY) * t) / window.innerHeight;
+            dropRipple(ix, iy, 3.5, Math.min(0.42, 0.14 + dist * 0.004));
+          }
+        } else {
+          dropRipple(nx, ny, 4, 0.35);
+        }
+        lastX = clientX;
+        lastY = clientY;
+      }
+
+      window.addEventListener("mousemove", e => handlePointer(e.clientX, e.clientY, false), { passive: true });
+      window.addEventListener("mousedown", e => handlePointer(e.clientX, e.clientY, true), { passive: true });
+      window.addEventListener("touchmove", e => {
+        if (e.touches[0]) handlePointer(e.touches[0].clientX, e.touches[0].clientY, false);
+      }, { passive: true });
+      window.addEventListener("touchstart", e => {
+        if (e.touches[0]) handlePointer(e.touches[0].clientX, e.touches[0].clientY, true);
+      }, { passive: true });
+
+      // Ambient serene water drops so the surface always breathes gently
+      setInterval(() => {
+        if (document.visibilityState === "visible") {
+          dropRipple(0.12 + Math.random() * 0.76, 0.12 + Math.random() * 0.76, 4.5, 0.55);
+        }
+      }, 2400);
+
+      // Initial welcoming ripple on load
+      setTimeout(() => dropRipple(0.72, 0.62, 6.5, 1.1), 250);
+
+      // Shaders: optical refraction + subtle RGB chromatic dispersion + specular caustics
+      const vsSrc = `
+        attribute vec2 aPos;
+        varying vec2 vUv;
+        void main() {
+          vUv = aPos * 0.5 + 0.5;
+          gl_Position = vec4(aPos, 0.0, 1.0);
+        }
+      `;
+
+      const fsSrc = `
+        precision highp float;
+        varying vec2 vUv;
+        uniform sampler2D uHeight;
+        uniform vec2 uTexel;
+        uniform float uTime;
+        uniform float uIsDark;
+
+        // Smooth ambient aurora/sky-glass base field to refract through the liquid surface
+        vec3 baseField(vec2 uv, float dark) {
+          float w1 = sin(uv.x * 3.2 + uTime * 0.18) * cos(uv.y * 2.6 - uTime * 0.14);
+          float w2 = sin((uv.x * 1.9 - uv.y * 2.3) + uTime * 0.12);
+          float orb = exp(-length((uv - vec2(0.78, 0.68)) * vec2(1.4, 1.0)) * 2.2);
+          float orb2 = exp(-length((uv - vec2(0.22, 0.28)) * vec2(1.3, 1.0)) * 2.4);
+
+          if (dark < 0.5) {
+            // Ice-White & Glacial Sky Liquid Glass palette
+            vec3 cTop = vec3(0.965, 0.985, 1.000);
+            vec3 cBot = vec3(0.845, 0.935, 0.995);
+            vec3 col = mix(cBot, cTop, smoothstep(0.0, 1.0, uv.y * 0.85 + 0.12));
+            col += vec3(-0.045, -0.005, 0.030) * orb;
+            col += vec3(0.015, 0.018, 0.025) * orb2;
+            col += vec3(-0.012, 0.006, 0.020) * (w1 * 0.5 + w2 * 0.5);
+            return clamp(col, 0.0, 1.0);
+          } else {
+            // Deep Sapphire-Obsidian Liquid Glass palette
+            vec3 cTop = vec3(0.020, 0.048, 0.105);
+            vec3 cBot = vec3(0.038, 0.088, 0.185);
+            vec3 col = mix(cBot, cTop, uv.y);
+            col += vec3(0.020, 0.125, 0.230) * orb * 0.85;
+            col += vec3(0.075, 0.045, 0.195) * orb2 * 0.65;
+            col += vec3(0.008, 0.024, 0.045) * (w1 * 0.5 + w2 * 0.5);
+            return clamp(col, 0.0, 1.0);
+          }
+        }
+
+        float sampleH(vec2 uv) {
+          return texture2D(uHeight, uv).r * 2.0 - 1.0;
+        }
+
+        void main() {
+          // Finite-difference surface gradient (normal) from smooth heightfield
+          float hL = sampleH(vUv - vec2(uTexel.x, 0.0));
+          float hR = sampleH(vUv + vec2(uTexel.x, 0.0));
+          float hD = sampleH(vUv - vec2(0.0, uTexel.y));
+          float hU = sampleH(vUv + vec2(0.0, uTexel.y));
+          float hC = sampleH(vUv);
+
+          vec2 grad = vec2(hR - hL, hU - hD);
+          vec3 normal = normalize(vec3(-grad.x * 2.6, -grad.y * 2.6, 1.0));
+
+          // Chromatic dispersion refraction (R, G, B bend slightly differently like real optical glass!)
+          vec2 refractR = vUv + grad * 0.068;
+          vec2 refractG = vUv + grad * 0.056;
+          vec2 refractB = vUv + grad * 0.044;
+
+          vec3 col;
+          col.r = baseField(refractR, uIsDark).r;
+          col.g = baseField(refractG, uIsDark).g;
+          col.b = baseField(refractB, uIsDark).b;
+
+          // Optical caustics & specular studio key light + cyan rim light
+          vec3 light1 = normalize(vec3(-0.42, 0.62, 0.85));
+          vec3 light2 = normalize(vec3(0.55, -0.35, 0.78));
+          vec3 viewDir = vec3(0.0, 0.0, 1.0);
+          vec3 half1 = normalize(light1 + viewDir);
+          vec3 half2 = normalize(light2 + viewDir);
+
+          float spec1 = pow(max(dot(normal, half1), 0.0), 42.0);
+          float spec2 = pow(max(dot(normal, half2), 0.0), 26.0);
+
+          // Laplacian curvature -> luminous caustic shimmer in wave troughs/crests
+          float lap = (hL + hR + hD + hU) - 4.0 * hC;
+          float caustic = clamp(-lap * 3.2, 0.0, 1.0);
+          float slopeMag = length(grad);
+
+          if (uIsDark < 0.5) {
+            // Crisp azure shadow edge + bright pearlescent white specular ridge on ice-white glass
+            col -= vec3(0.11, 0.045, 0.010) * clamp(slopeMag * 1.45, 0.0, 0.32);
+            col += vec3(0.95, 0.99, 1.00) * spec1 * 0.72;
+            col += vec3(0.45, 0.82, 1.00) * (spec2 * 0.28 + caustic * 0.22);
+          } else {
+            // Deep sapphire sheen + glowing liquid-cyan caustics & crisp white specular highlights
+            col += vec3(0.22, 0.68, 0.98) * (slopeMag * 0.65 + caustic * 0.38);
+            col += vec3(0.90, 0.97, 1.00) * spec1 * 0.82;
+            col += vec3(0.35, 0.80, 1.00) * spec2 * 0.38;
+          }
+
+          gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+        }
+      `;
+
+      function compile(type, src) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        return s;
+      }
+
+      const prog = gl.createProgram();
+      gl.attachShader(prog, compile(gl.VERTEX_SHADER, vsSrc));
+      gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsSrc));
+      gl.linkProgram(prog);
+      gl.useProgram(prog);
+
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      const locPos = gl.getAttribLocation(prog, "aPos");
+      gl.enableVertexAttribArray(locPos);
+      gl.vertexAttribPointer(locPos, 2, gl.FLOAT, false, 0, 0);
+
+      const tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+
+      const uTexel = gl.getUniformLocation(prog, "uTexel");
+      const uTime = gl.getUniformLocation(prog, "uTime");
+      const uIsDark = gl.getUniformLocation(prog, "uIsDark");
+      gl.uniform2f(uTexel, 1.0 / SIM_W, 1.0 / SIM_H);
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        canvas.width = Math.floor(window.innerWidth * dpr);
+        canvas.height = Math.floor(window.innerHeight * dpr);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+      }
+      window.addEventListener("resize", resize);
+      resize();
+
+      let darkSmooth = theme === "dark" ? 1.0 : 0.0;
+      const t0 = performance.now();
+
+      function tick() {
+        // 2D physical wave PDE step
+        const damp = 0.978;
+        for (let y = 1; y < SIM_H - 1; y++) {
+          const row = y * SIM_W;
+          for (let x = 1; x < SIM_W - 1; x++) {
+            const idx = row + x;
+            const val = (hCurr[idx - 1] + hCurr[idx + 1] + hCurr[idx - SIM_W] + hCurr[idx + SIM_W]) * 0.5 - hPrev[idx];
+            hNext[idx] = val * damp;
+          }
+        }
+        // Swap buffers
+        const tmp = hPrev;
+        hPrev = hCurr;
+        hCurr = hNext;
+        hNext = tmp;
+
+        // Pack into RGBA8 texture (linearly interpolated on GPU)
+        for (let i = 0; i < N; i++) {
+          const b = Math.max(0, Math.min(255, Math.round((hCurr[i] * 0.5 + 0.5) * 255)));
+          const o = i * 4;
+          texBytes[o] = b;
+          texBytes[o + 1] = b;
+          texBytes[o + 2] = b;
+          texBytes[o + 3] = 255;
+        }
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, SIM_W, SIM_H, 0, gl.RGBA, gl.UNSIGNED_BYTE, texBytes);
+
+        const targetDark = theme === "dark" ? 1.0 : 0.0;
+        darkSmooth += (targetDark - darkSmooth) * 0.1;
+
+        gl.uniform1f(uTime, (performance.now() - t0) * 0.001);
+        gl.uniform1f(uIsDark, darkSmooth);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
   </script>
 </body>
 </html>
