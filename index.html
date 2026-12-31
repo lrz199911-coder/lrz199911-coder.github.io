@@ -302,6 +302,11 @@
       gap: 22px;
     }
 
+    .projects-grid.three-col {
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 22px;
+    }
+
     .project-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -456,7 +461,7 @@
     @media (max-width: 860px) {
       .hero, .project-card.featured { grid-template-columns: 1fr; }
       .project-card.featured { grid-column: span 1; }
-      .pillars-grid, .projects-grid, .honors-list { grid-template-columns: 1fr; }
+      .pillars-grid, .projects-grid, .projects-grid.three-col, .honors-list { grid-template-columns: 1fr; }
       .nav-links a { display: none; }
     }
   </style>
@@ -588,6 +593,28 @@
           </div>
         </article>
 
+        <!-- Glass Player (Closed-Source iOS App) -->
+        <article class="project-card">
+          <div class="project-media">
+            <img src="./assets/glass_player_hero.jpg" alt="Glass Player — Liquid Glass Music Player Showcase" />
+          </div>
+          <div class="project-body">
+            <div>
+              <div class="tag-row">
+                <span class="tag green" data-en="App Store · Launching Soon" data-zh="Apple App 备案中 · 即将上架">App Store · Launching Soon</span>
+                <span class="tag">WebGL2 / GLSL</span>
+                <span class="tag purple">AVAudioEngine DSP</span>
+              </div>
+              <h3 data-en="Glass Player (水境音乐)" data-zh="水境音乐 · Glass Player">Glass Player (水境音乐)</h3>
+              <p data-en="Liquid Glass iOS 17+ music player fusing custom WebGL2 / GLSL real-time water-ripple refraction shaders with native AVAudioEngine DSP (Studio / Concert / 3D Surround), Apple Music & lossless local import, batch .lrc lyrics, and WidgetKit. Apple App filing in progress and launching soon." data-zh="融合 Apple 液态玻璃美学与 WebGL2 / GLSL 实时水波纹折射着色器的原生 iOS 音乐播放器：指尖触控与鼓点皆可激起光影涟漪，搭载原生 AVAudioEngine 实时 DSP（录音棚/演唱会/三维环绕）与桌面小组件，目前 Apple App 备案中，即将上架 App Store。"></p>
+            </div>
+            <a class="project-link" href="https://github.com/lrz199911-coder/Glass-Player" target="_blank" style="color:#6ee7b7;" data-en="📱 Apple App Filing in Progress · View Showcase →" data-zh="📱 Apple App 备案中 · 即将上架 App Store（查看展示页）→">📱 Apple App Filing in Progress · View Showcase →</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- 3-Column Open-Source MIT Desktop Suite -->
+      <div class="projects-grid three-col">
         <!-- AI-Usage -->
         <article class="project-card">
           <div class="project-media">
